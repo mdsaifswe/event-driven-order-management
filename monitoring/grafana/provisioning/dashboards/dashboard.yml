@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Order Management Dashboards
+    orgId: 1
+    folder: Order Management
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 15
+    options:
+      path: /var/lib/grafana/dashboards

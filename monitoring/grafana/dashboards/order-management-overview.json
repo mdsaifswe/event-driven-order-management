@@ -1,0 +1,77 @@
+{
+  "title": "Order & Inventory Management Overview",
+  "uid": "order-management-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "HTTP Request Rate (RPS)",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(rate(http_server_requests_seconds_count[1m])) by (uri, status)", "legendFormat": "{{uri}} [{{status}}]"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "HTTP Latency (p50 / p95 / p99)",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "histogram_quantile(0.50, sum(rate(http_server_requests_seconds_bucket[1m])) by (le))", "legendFormat": "p50"},
+        {"expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[1m])) by (le))", "legendFormat": "p95"},
+        {"expr": "histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket[1m])) by (le))", "legendFormat": "p99"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Business Order Outcomes",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "orders_created_total", "legendFormat": "Created"},
+        {"expr": "orders_confirmed_total", "legendFormat": "Confirmed"},
+        {"expr": "orders_failed_total", "legendFormat": "Failed"},
+        {"expr": "orders_cancelled_total", "legendFormat": "Cancelled"},
+        {"expr": "inventory_reservation_failures_total", "legendFormat": "Inventory Failures"}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Outbox Pending & Oldest Age",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "outbox_pending_count", "legendFormat": "Pending Count"},
+        {"expr": "outbox_oldest_pending_age_seconds", "legendFormat": "Oldest Age (s)"},
+        {"expr": "rate(outbox_published_total[1m])", "legendFormat": "Published/s"},
+        {"expr": "outbox_publication_failures_total", "legendFormat": "Publish Failures"}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Redis Product Cache",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "rate(cache_hits_total{cache=\"products\"}[1m])", "legendFormat": "Hits/s"},
+        {"expr": "rate(cache_misses_total{cache=\"products\"}[1m])", "legendFormat": "Misses/s"},
+        {"expr": "redis_failures_total{cache=\"products\"}", "legendFormat": "Redis Failures"}
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Kafka Consumer & DLT",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 16, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "rate(kafka_order_consumed_total[1m])", "legendFormat": "Consumed/s"},
+        {"expr": "kafka_order_failures_total", "legendFormat": "Failures"},
+        {"expr": "kafka_order_dlt_total", "legendFormat": "DLT Total"}
+      ]
+    }
+  ]
+}
