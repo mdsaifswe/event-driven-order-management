@@ -162,6 +162,14 @@ sequenceDiagram
 - **Correlation logging:** `CorrelationIdFilter` propagates `X-Correlation-ID` into MDC alongside `orderId` and `eventId`.
 - **Grafana:** Auto-provisioned Prometheus datasource and `Order & Inventory Management Overview` dashboard (`monitoring/grafana/`).
 
+### Screenshots
+
+#### Grafana — Order & Inventory Management Overview
+![Grafana Dashboard](docs/images/grafana-dashboard.png)
+
+#### Swagger UI — REST API Endpoints
+![Swagger UI](docs/images/swagger-ui.png)
+
 ## 16. Testing Strategy
 
 - **Unit tests (26 passing):** `OrderManagementApplicationTests`, `ProductServiceTest`, `ProductCacheServiceTest`, `IdempotencyServiceTest`, `InventoryServiceTest`, `OrderServiceTest`, `OrderProcessingServiceTest`, `OutboxPublisherTest`, `OrderCreatedConsumerTest`.
